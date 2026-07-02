@@ -434,7 +434,7 @@ export class SyncService {
     console.log(`[${phase}] Cursor advanced to ${new Date(end).toISOString()}`);
   }
 
-  /** statisticsByTime: one request per ≤31-day window, dated injection per bucket. */
+  /** statisticsByTime: one request per ≤31-day window, inject per bucket using the query window timestamp. */
   private async syncByTime(cache: ElevatorCache, start: number, end: number): Promise<void> {
     const windowMs = this.windowMs();
     for (let s = start; s < end; s += windowMs) {
@@ -449,12 +449,12 @@ export class SyncService {
         const ts = this.parseTs(item.startTime);
         if (ts === null) continue;
         for (const metric of TRAFFIC_METRICS) {
-          await this.setEp(cache.timeEndpoints.get(metric), (item as any)[metric], ts);
+          await this.setEp(cache.timeEndpoints.get(metric), (item as any)[metric], s);
         }
       }
     }
   }
-
+ 
   /**
    * statisticsByFloor & statisticsByServiceLevel aggregate the whole requested
    * period, so they are queried slice by slice to build a proper time-series.
