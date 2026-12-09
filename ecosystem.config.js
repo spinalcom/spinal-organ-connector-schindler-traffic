@@ -1,6 +1,6 @@
 const path = require('path');
 
-require('dotenv').config({ override: true, path: path.resolve(__dirname, '.env') });
+require('dotenv').config({ quiet: true, override: true, path: path.resolve(__dirname, '.env') });
 
 const hub_port = process.env.SPINALHUB_PORT;
 
