@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "kind": "organ",
+  "node": "20",
+  "install": {
+    "mode": "auto",
+    "libraries": "lock"
+  },
+  "build": {
+    "mode": "npm"
+  },
+  "run": [
+    {
+      "name": "main",
+      "script": "build/index.js",
+      "mode": "daemon",
+      "default": true
+    }
+  ],
+  "env": {
+    "template": ".env.example",
+    "secrets": [
+      "SCHINDLER_CLIENT_SECRET",
+      "SPINAL_PASSWORD"
+    ]
+  },
+  "needs": [
+    "spinalhub"
+  ]
+}
