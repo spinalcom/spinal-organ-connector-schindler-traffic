@@ -4,7 +4,7 @@
   "description": "Spinal connector – Schindler People & Goods elevator traffic API",
   "main": "build/index.js",
   "engines": {
-    "node": ">=24"
+    "node": ">=20.19"
   },
   "scripts": {
     "build": "rm -rf ./build && tsc",
